@@ -33,4 +33,66 @@ else if (paymentType.equals("NETBANKING")) { ... }
 4) Authentication / Authorization
 - Strategies: JWT, OAuth, API Key, Session-based.
 - Example: `AuthStrategy auth = new JwtAuthStrategy(); auth.authenticate(request);`
-- Note: frameworks like Spring Security use this pattern
+- Note: frameworks like Spring Security use this pattern internally.
+
+5) Compression / Encryption
+- Compression strategies: ZIP, RAR, GZIP.
+- Encryption strategies: AES, RSA.
+- Same interface, different implementations.
+
+6) Game behavior (movement / attack logic)
+- Movement strategies: Walk, Fly, Jump.
+- Change behavior at runtime: `player.setMoveStrategy(new FlyStrategy());`
+
+7) Logging frameworks
+- Output strategies: Console, File, Cloud (ELK, Datadog).
+- Same `log()` method, different destinations.
+
+## When NOT to use Strategy Pattern
+Don’t use it if:
+- Only 1 or 2 behaviors and unlikely to change.
+- Behavior will never change at runtime.
+- It would be overengineering for a small problem.
+
+## Quick example (Java-like)
+
+Before (if-else):
+```java
+void pay(PaymentRequest r) {
+  if (r.type == CARD) { processCard(r); }
+  else if (r.type == UPI) { processUpi(r); }
+  else if (r.type == NETBANKING) { processNetbanking(r); }
+}
+```
+
+After (Strategy):
+```java
+interface PaymentStrategy {
+  void pay(PaymentRequest r);
+}
+
+class CardPayment implements PaymentStrategy { public void pay(PaymentRequest r) { /* ... */ } }
+class UpiPayment implements PaymentStrategy { public void pay(PaymentRequest r) { /* ... */ } }
+
+class PaymentContext {
+  private PaymentStrategy strategy;
+  public PaymentContext(PaymentStrategy s) { this.strategy = s; }
+  public void pay(PaymentRequest r) { strategy.pay(r); }
+}
+```
+Usage:
+```java
+PaymentContext ctx = new PaymentContext(new CardPayment());
+ctx.pay(request);
+
+// or switch at runtime
+ctx.setStrategy(new UpiPayment());
+ctx.pay(request);
+```
+
+## Short checklist to remember
+- If you’re writing if–else based on behavior → think Strategy Pattern.
+- Prefer Strategy when behaviors are likely to grow, vary, or be selected at runtime.
+
+One-line rule
+- If you’re writing if-else based on behavior → think Strategy Pattern.
