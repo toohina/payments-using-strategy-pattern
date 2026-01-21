@@ -1,3 +1,8 @@
+# What is Strategy Pattern?
+The Strategy Pattern is a behavioral design pattern that lets you define a family of interchangeable algorithms, encapsulate each one in its own class, and use them at runtime, allowing an object's behavior to change without altering the object itself. It separates the varying algorithm from the client that uses it, promoting flexibility, reducing code duplication (like long if/else blocks), and enabling dynamic swapping of strategies (e.g., different sorting, payment, or validation methods). 
+We see the principle of choosing composition over inheritance here. (HAS-A relationship)
+
+
 # Strategy Pattern — When and How to Use It
 
 Use the Strategy Pattern when you have interchangeable algorithms or behaviors that perform the same job but in different ways. It helps remove large if–else / switch blocks, lets you add new behavior without changing existing code, and allows behavior to change at runtime.
